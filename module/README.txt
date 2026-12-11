@@ -1,4 +1,6 @@
-EuLocation v0.6.0 slim test
+EuLocation v0.6.1 speech engine test
+Selecting XiaoAI installs the original speech engine APK for user 0 only if missing.
+An installed engine is retained, including newer versions. It remains an ordinary app.
 Test baseline: Xiaomi 15 dada / xiaomi.eu OS3.0.307.0.WOCCNXM / Android 16 arm64,
 KernelSU + enabled mount metamodule. Other models/builds unverified.
 

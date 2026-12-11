@@ -25,7 +25,7 @@
   "noSelectionIsNotRemoval": true,
   "defaultRolesModified": false,
   "walletPropertiesOnlyWhenWalletSelected": true,
-  "installerVersion": "v0.6.0-slim-test",
+  "installerVersion": "v0.6.1-speech-test",
   "walletModes": [
     "none",
     "cards"
@@ -44,5 +44,12 @@
   },
   "walletMainSeparate": true,
   "walletExternalLibrariesRemoved": 84,
-  "legacyMainAppData": "Private archive before legacy overlay removal; Android may clean the main App active data. Card backends untouched."
+  "legacyMainAppData": "Private archive before legacy overlay removal; Android may clean the main App active data. Card backends untouched.",
+  "speechEngine": {
+    "package": "com.xiaomi.mibrain.speech",
+    "version": "1.6.0",
+    "versionCode": 60,
+    "sha256": "e01957d2e3fc82f2771892bbcae04f3e1b88f85b60e5dc6cb3b860007938d785",
+    "installation": "optional ordinary user-0 APK when XiaoAI selected and missing"
+  }
 }

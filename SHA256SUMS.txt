@@ -1,3 +1,1 @@
-1df30c9e34f4e69c5a9f4565724f29d13d8bb09560bdc754bb5627ca2d32999a  EuLocation-v0.6.0-slim-test.zip
-ce369489bd4cf5262c0e35403566be2274a06bbeadb265fc8afe2897750db800  MiWallet-6.111.0.5701.2736-original.apk
-e7545da76b3bd890a0f524faeb463b06c43cc54dc528390e8b0f684fb43dca46  Island-v0.18-xmsf-china-route-test.apk
+26b45ec1960d88632368f14a1462b90fa1f02c1109abc681ff48d216cd750165  EuLocation-v0.6.1-speech-test.zip

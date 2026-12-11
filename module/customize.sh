@@ -1,7 +1,7 @@
 SKIPUNZIP=1
 ASH_STANDALONE=1
 REPLACE=""
-ui_print "[EuLocation v0.6.0 slim-wallet test]"
+ui_print "[EuLocation v0.6.1 speech-engine test]"
 ui_print "Other models/builds are NOT device-tested. Payload/hardware guards remain."
 unzip -o "$ZIPFILE" module.prop README.txt uninstall.sh service.sh 'installer/*' payload-provenance.json -d "$MODPATH" >&2 || abort "! Installer extraction failed."
 . "$MODPATH/installer/selection.sh"
@@ -59,6 +59,7 @@ mkdir -p "$MODPATH/reports"
 [ "$WALLET" = "0" ] || extract_component wallet
 [ "$SEARCH_MODE" = none ] || extract_search
 finish_install
+[ "$XIAOAI" = "0" ] || ensure_speech_engine
 if [ "$USE_OPTIONS" = "1" ]; then
   # Consume only this exact root-owned, validated, task-created options file.
   mv "$OPTIONS_FILE" "$MODPATH/reports/adb-selection-input.conf" || abort "! Could not consume ADB options."

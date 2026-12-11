@@ -27,9 +27,38 @@ check_existing() {
   fi
 }
 
+ensure_speech_engine() {
+  ENGINE_PKG=com.xiaomi.mibrain.speech
+  if pm path --user 0 "$ENGINE_PKG" 2>/dev/null | grep -q '^package:'; then
+    ui_print "- Speech engine already installed for user 0; skipped."
+    return 0
+  fi
+  # Reuse an existing device-wide package if only its user-0 assignment is missing.
+  if pm install-existing --user 0 "$ENGINE_PKG" >/dev/null 2>&1 &&
+     pm path --user 0 "$ENGINE_PKG" 2>/dev/null | grep -q '^package:'; then
+    ui_print "- Existing device speech engine registered for user 0."
+    return 0
+  fi
+  ENGINE_TMP="$(mktemp -d "$MODPATH/.speech-XXXXXX")" || abort "! Cannot stage speech engine."
+  ENGINE_APK="$ENGINE_TMP/engine.apk"
+  if ! unzip -p "$ZIPFILE" 'optional/speech/MIUIXiaoAiSpeechEngine.apk' > "$ENGINE_APK" ||
+     [ "$(sha256sum "$ENGINE_APK" | cut -d ' ' -f1)" != 'e01957d2e3fc82f2771892bbcae04f3e1b88f85b60e5dc6cb3b860007938d785' ]; then
+    rm -f "$ENGINE_APK"; rmdir "$ENGINE_TMP"
+    abort "! Speech engine failed integrity verification."
+  fi
+  ENGINE_SIZE="$(wc -c < "$ENGINE_APK")"
+  # Stream into PackageManager: system_server cannot open a private KSU path.
+  ENGINE_RESULT="$(pm install --user 0 -S "$ENGINE_SIZE" < "$ENGINE_APK" 2>&1)"
+  ENGINE_STATUS=$?
+  rm -f "$ENGINE_APK"; rmdir "$ENGINE_TMP"
+  if ! pm path --user 0 "$ENGINE_PKG" 2>/dev/null | grep -q '^package:'; then
+    abort "! Speech engine install failed ($ENGINE_STATUS): $ENGINE_RESULT"
+  fi
+  ui_print "- Speech engine installed for user 0."
+}
+
 check_xiaoai() {
   pm list libraries | grep -q '^library:vendor.xiaomi.hardware.misys.V3_0$' || abort "! Required misys library absent."
-  pm path com.xiaomi.mibrain.speech 2>/dev/null | grep -q '^package:' || abort "! Existing speech engine required."
   check_existing com.miui.voiceassist /product/app/VoiceAssistAndroidT/VoiceAssistAndroidT.apk c741871d14462ffcc4d29be283610f51ec0bdec569b3f40e0fee570ab00f9895
   check_existing com.miui.voicetrigger /product/app/VoiceTrigger/VoiceTrigger.apk 8f61cfd4282198f43a752b42bcf320db354d279f3f0f760bfba090e8ad76f512
 }

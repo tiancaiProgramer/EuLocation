@@ -39,6 +39,10 @@ def main():
         for name, data in sorted(files.items())
         if name.startswith("payload/wallet/") and name != "payload/wallet/payload.sha256"
     ).encode("ascii")
+    speech = ROOT / "payload-sources/speech/MIUIXiaoAiSpeechEngine.apk"
+    if digest(speech) != "e01957d2e3fc82f2771892bbcae04f3e1b88f85b60e5dc6cb3b860007938d785":
+        raise ValueError("Original speech engine APK changed")
+    files["optional/speech/MIUIXiaoAiSpeechEngine.apk"] = speech.read_bytes()
     search_hashes = {
         "phone": "c5c818831537b1edae9e50c8f2fb733068a8aeb9b07bfc2f000271d6f4efbc57",
         "fold": "f988c9720c97aac9ae7e747879060c7e92cb5eb81c7f414e60373f2fe4c7d422",

@@ -29,6 +29,9 @@ def verify(path, previous):
                     continue
                 assert current.read(name) == old.read(name), name
                 expected.add(name)
+        engine = "optional/speech/MIUIXiaoAiSpeechEngine.apk"
+        assert sha(current.read(engine)) == "e01957d2e3fc82f2771892bbcae04f3e1b88f85b60e5dc6cb3b860007938d785"
+        expected.add(engine)
         manifest = "payload/wallet/payload.sha256"
         expected.add(manifest)
         rows = current.read(manifest).decode("ascii").splitlines()

@@ -2,16 +2,18 @@
 
 实机基线：**小米15（dada）／xiaomi.eu HyperOS 3 OS3.0.307.0.WOCCNXM／Android 16 arm64**，KernelSU＋已启用的挂载元模块、兼容 libxposed API 102 的 LSPosed。其它机型和 EU 版本未实测。本项目不是定位模块。
 
-[下载测试版](https://github.com/tiancaiProgramer/EuLocation/releases/tag/v0.6.0-slim-suite-test) · [全部 Releases](https://github.com/tiancaiProgramer/EuLocation/releases)
+[下载测试版](https://github.com/tiancaiProgramer/EuLocation/releases/tag/v0.6.1-speech-test) · [全部 Releases](https://github.com/tiancaiProgramer/EuLocation/releases)
 
 | 文件 | 安装方式 | 用途 |
 | --- | --- | --- |
-| EuLocation-v0.6.0-slim-test.zip | KernelSU 刷入 | 卡包四个后台、超级小爱核心＋唤醒、原生搜索，可分别选择 |
+| EuLocation-v0.6.1-speech-test.zip | KernelSU 刷入 | 卡包四个后台、超级小爱核心＋唤醒、原生搜索，可分别选择 |
 | MiWallet-6.111.0.5701.2736-original.apk | 可选普通 APK | 小米原签名钱包主 App；只用设置卡包无需安装 |
 | Island-v0.18-xmsf-china-route-test.apk | LSPosed | 淘宝闪购／饿了么、滴滴及焦点通知适配，修复指定 EU 小米服务框架的国内推送登记 |
 | EUBoost-v0.10.1-browser-fix-test.apk | LSPosed，沿用上一 Release | 应用录音、设置卡包入口、负一屏、局部系统应用更新许可、桌面搜索及 Google 浏览器跳转 |
 
-本次更新前三项；EU增强仍为 v0.10.1，可从[上一测试版](https://github.com/tiancaiProgramer/EuLocation/releases/tag/v0.5.0-eu-suite-test)下载。附件相互独立，不是一个 APK。核对 SHA256SUMS.txt，**不要刷 GitHub 自动生成的 Source code ZIP**。
+v0.6.1 更新 EuLocation 刷入包。钱包与超级岛见 [v0.6.0 附件](https://github.com/tiancaiProgramer/EuLocation/releases/tag/v0.6.0-slim-suite-test)，EU增强见 [v0.5.0 附件](https://github.com/tiancaiProgramer/EuLocation/releases/tag/v0.5.0-eu-suite-test)。下载命名 ZIP 并核对 SHA256SUMS.txt。
+
+选择小爱时，安装器检查主用户的语音引擎。缺失时自动补装原签名 1.6.0，已有时直接跳过。小米15 EU307 已验证首次补装与同包复刷跳过，两次之间没有重启。
 
 ## EuLocation：卡包、小爱、搜索
 
