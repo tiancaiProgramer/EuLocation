@@ -1,14 +1,14 @@
-# EU增强（工作区 v0.10.1 测试版）
+# EU增强（v0.11.0 测试版）
 
-工作区于 2026-11-01 从 `EuLocation/cn-hook` 拆到 `G:\Data\ApkFuture\EuPower`。当前源码在 `app/src/main`，检查在 `tests`，旧 CN/EUBoost 构建及排查记录在 `history`。离线构建入口为 `tools/build_offline.py`，输出到 `dist`，不自动安装或更换签名。已提交的 CN 历史已提取到本目录 `.git`，当前开发改动保持未提交。
+[下载 EU增强 v0.11.0 测试版](https://github.com/tiancaiProgramer/EuLocation/releases/tag/euboost-v0.11.0-widget-source-test)
 
-由原 CN Hook 原位升级，显示名称改为「EU增强」，内部包名和签名保留，避免丢失既有作用域。当前测试版已发布：[GitHub Release](https://github.com/tiancaiProgramer/EuLocation/releases/tag/v0.5.0-eu-suite-test)。
+原 CN Hook 用户可覆盖更新，保留原包名、签名和已有作用域。
 
 | 按需作用域 | 功能 |
 | --- | --- |
 | 录音机 `com.android.soundrecorder` | 应用录音所需的进程内 CN 兼容；不宣传为已验证的通话自动录音 |
 | 设置 `com.android.settings` | 原生卡包入口，仍依赖 EuLocation 钱包/仅卡包后台 |
-| 智能助理 `com.miui.personalassistant` | 出行助手菜单和原生行程后台初始化 |
+| 智能助理 `com.miui.personalassistant` | 出行助手菜单、原生行程后台和小部件服务源切换 |
 | 系统桌面 `com.miui.home` | 已核验 EU307 桌面中保留原生上滑搜索选项；需要安装并启用可信原版搜索，不强改用户当前手势 |
 | 搜索 `com.android.quicksearchbox` | 两份已核验原签名搜索的引擎列表追加 Google，不改当前默认引擎；可在 EuLocation 选择普通／折叠版 |
 | 安装器 `com.miui.packageinstaller` | 解析 APK 时局部提供系统应用更新兼容标记，不写全局属性、不跳过系统签名检查 |
@@ -19,7 +19,16 @@ v0.10.0 默认推荐以上六个对应 App：录音机、设置、智能助理�
 
 “CN 兼容”包含版本判定，并非只覆写地区字符串：2026-10-31 核对 EU307 原始属性时，地区已为 CN，而 `ro.product.mod_device=dada_xiaomieu_global`。该录音机直接依据 `_global` 判断国际版，并据此关闭应用录音入口。进程内移除 Xiaomi.eu/global 后缀及修正国际版判断，才是此场景中关键的差异；XMSF 自己的 China/CN 推送缓存不能代替这项版本判断。
 
-负一屏不改隐私授权、行程提醒/自动添加选择、服务器、代理、卡片或账号数据。小部件网络问题已通过用户现有 VPN 分流解决，不打包网络拦截器或响应内容日志。真实行程上岛仍需用户的真实行程验证。
+### 切换小部件服务源
+
+1. 安装或覆盖更新 **EU增强 v0.11.0**。在 LSPosed 中启用 EU增强，勾选 **智能助理**（`com.miui.personalassistant`）。已勾选的用户保留原作用域即可。
+2. 首次安装或更新后，重启智能助理进程或重启手机，让新版生效。
+3. 打开 **桌面设置 → 负一屏 → 小部件服务源**。默认使用 **Xiaomi.eu**。如果「添加小部件」的精选或分类提示网络异常，可以选择 **国行**。
+4. 返回桌面，重新打开 **添加小部件**，查看精选和分类。切回时在同一菜单选择 **Xiaomi.eu**，再重新打开小部件页面。切换后无需重启手机或清除数据。
+
+选择国行后，匹配的小部件商店请求会直接发往小米原生服务 `store.assistant.miui.com`。智能助理的原有请求可能包含小米账号标识、设备标识以及应用或组件信息。EU增强不记录请求正文。切换保留出行助手和原有小部件，不改系统区域和代理设置。
+
+**实测范围**　小米 15（dada），xiaomi.eu HyperOS 3 `OS3.0.307.0.WOCCNXM`，Android 16，智能助理 `25.31.31-07151812`。该设备在 EU 源下返回 `1002 missing param`，切至国行后精选和分类首屏均加载成功，出行助手初始化正常，原有小部件绑定保持不变。未验证后续翻页及其他系统版本。若智能助理版本未通过兼容性检查，模块保留原有行为，菜单可能不会显示。
 
 系统应用更新适配仅覆盖已核验安装器中的普通 APK 文件解析路径，不承诺绕过所有安装渠道/会话限制；签名、版本降级、权限等系统检查保持原样。迁移须先验证局部标记在全局属性关闭时生效，才停用旧 system allow 模块。
 

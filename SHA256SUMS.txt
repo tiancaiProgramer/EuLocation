@@ -1,1 +1,2 @@
 26b45ec1960d88632368f14a1462b90fa1f02c1109abc681ff48d216cd750165  EuLocation-v0.6.1-speech-test.zip
+7090a53dffa1437f5962aa977cb2e8142152db91c51d1f176c02f753371fd2e0  EUBoost-v0.11.0-widget-source-test.apk

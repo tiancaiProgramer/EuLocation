@@ -10,7 +10,7 @@ import java.lang.reflect.Method;
 import java.util.concurrent.atomic.AtomicBoolean;
 import io.github.libxposed.api.XposedInterface;
 
-/** Native travel entry/init only. Does not grant consent or change widget routing. */
+/** Verified host for independent travel and widget adapters. Never grants consent. */
 final class PersonalAssistantCompat {
     private static final String TAG = "EUBoostTravel";
     private static final Object REGION_LOCK = new Object();
@@ -26,6 +26,7 @@ final class PersonalAssistantCompat {
                 emit("Unverified PersonalAssistant; original behavior retained");
                 return;
             }
+            new WidgetSource().install(owner, loader);
             Class<?> app = Class.forName("com.miui.personalassistant.PAApplication", false, loader);
             Method init = app.getDeclaredMethod("a");
             if (init.getReturnType() != void.class) throw new NoSuchMethodException("init shape");
@@ -57,7 +58,7 @@ final class PersonalAssistantCompat {
                 return result;
             });
             installed = true;
-            emit("Native travel adapters installed; no network/consent/global-region override");
+            emit("Native travel adapters installed; consent and global region unchanged");
         } catch (Throwable error) { emit("Setup failed: " + error.getClass().getSimpleName()); }
     }
     private void report(ClassLoader loader, Context context, boolean restored) {

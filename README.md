@@ -2,16 +2,16 @@
 
 实机基线：**小米15（dada）／xiaomi.eu HyperOS 3 OS3.0.307.0.WOCCNXM／Android 16 arm64**，KernelSU＋已启用的挂载元模块、兼容 libxposed API 102 的 LSPosed。其它机型和 EU 版本未实测。本项目不是定位模块。
 
-[下载测试版](https://github.com/tiancaiProgramer/EuLocation/releases/tag/v0.6.1-speech-test) · [全部 Releases](https://github.com/tiancaiProgramer/EuLocation/releases)
+[EU增强 v0.11.0](https://github.com/tiancaiProgramer/EuLocation/releases/tag/euboost-v0.11.0-widget-source-test) · [EuLocation v0.6.1](https://github.com/tiancaiProgramer/EuLocation/releases/tag/v0.6.1-speech-test) · [全部 Releases](https://github.com/tiancaiProgramer/EuLocation/releases)
 
 | 文件 | 安装方式 | 用途 |
 | --- | --- | --- |
 | EuLocation-v0.6.1-speech-test.zip | KernelSU 刷入 | 卡包四个后台、超级小爱核心＋唤醒、原生搜索，可分别选择 |
 | MiWallet-6.111.0.5701.2736-original.apk | 可选普通 APK | 小米原签名钱包主 App；只用设置卡包无需安装 |
 | Island-v0.18-xmsf-china-route-test.apk | LSPosed | 淘宝闪购／饿了么、滴滴及焦点通知适配，修复指定 EU 小米服务框架的国内推送登记 |
-| EUBoost-v0.10.1-browser-fix-test.apk | LSPosed，沿用上一 Release | 应用录音、设置卡包入口、负一屏、局部系统应用更新许可、桌面搜索及 Google 浏览器跳转 |
+| EUBoost-v0.11.0-widget-source-test.apk | LSPosed | 应用录音、设置卡包入口、出行助手、小部件服务源切换、局部系统应用更新许可、桌面搜索及 Google 浏览器跳转 |
 
-v0.6.1 更新 EuLocation 刷入包。钱包与超级岛见 [v0.6.0 附件](https://github.com/tiancaiProgramer/EuLocation/releases/tag/v0.6.0-slim-suite-test)，EU增强见 [v0.5.0 附件](https://github.com/tiancaiProgramer/EuLocation/releases/tag/v0.5.0-eu-suite-test)。下载命名 ZIP 并核对 SHA256SUMS.txt。
+EU增强单独提供 [v0.11.0 APK](https://github.com/tiancaiProgramer/EuLocation/releases/tag/euboost-v0.11.0-widget-source-test)。EuLocation 刷入包见 [v0.6.1](https://github.com/tiancaiProgramer/EuLocation/releases/tag/v0.6.1-speech-test)，钱包与超级岛见 [v0.6.0 附件](https://github.com/tiancaiProgramer/EuLocation/releases/tag/v0.6.0-slim-suite-test)。请按需下载各发布页的命名附件，并使用同页的 `SHA256SUMS.txt` 核对。
 
 选择小爱时，安装器检查主用户的语音引擎。缺失时自动补装原签名 1.6.0，已有时直接跳过。小米15 EU307 已验证首次补装与同包复刷跳过，两次之间没有重启。
 
@@ -51,12 +51,23 @@ v0.6.0 从包中完整移除 MipayWallet 主 APK 和84个重复外置库。钱�
 | --- | --- |
 | 录音机 com.android.soundrecorder | 进程内 CN 兼容，恢复应用录音；不是已验证的自动通话录音方案 |
 | 设置 com.android.settings | 原生卡包入口，需 EuLocation 卡包后台 |
-| 智能助理 com.miui.personalassistant | 负一屏出行助手入口及初始化，不代替本人授权 |
+| 智能助理 com.miui.personalassistant | 负一屏出行助手入口及初始化、小部件服务源切换，保留个人授权选择 |
 | 安装器 com.miui.packageinstaller | 局部系统应用更新解析兼容，保留签名、降级等检查；不关闭安全扫描 |
 | 系统桌面 com.miui.home | EU307 桌面上滑原生搜索入口 |
 | 搜索 com.android.quicksearchbox | Google 引擎及当前默认浏览器跳转，实测默认 Chrome |
 
 旧用户需手动加入新推荐项；推荐不会覆盖已有作用域。其它用户选中的、通过系统标记及路径检查的应用沿用录音机式 CN 兼容；上述专用应用使用各自策略。**小米服务框架不在 EU增强处理，请交给超级岛。** 原独立负一屏和 system allow 的能力已并入 EU增强，不需要重复叠加。
+
+### 切换小部件服务源
+
+1. 安装或覆盖更新 **EU增强 v0.11.0**。在 LSPosed 中启用 EU增强，勾选 **智能助理**（`com.miui.personalassistant`）。已勾选的用户保留原作用域即可。
+2. 首次安装或更新后，重启智能助理进程或重启手机，让新版生效。
+3. 打开 **桌面设置 → 负一屏 → 小部件服务源**。默认使用 **Xiaomi.eu**。如果「添加小部件」的精选或分类提示网络异常，可以选择 **国行**。
+4. 返回桌面，重新打开 **添加小部件**，查看精选和分类。切回时在同一菜单选择 **Xiaomi.eu**，再重新打开小部件页面。切换后无需重启手机或清除数据。
+
+选择国行后，匹配的小部件商店请求会直接发往小米原生服务 `store.assistant.miui.com`。智能助理的原有请求可能包含小米账号标识、设备标识以及应用或组件信息。EU增强不记录请求正文。切换保留出行助手和原有小部件，不改系统区域和代理设置。
+
+**实测范围**　小米 15（dada），xiaomi.eu HyperOS 3 `OS3.0.307.0.WOCCNXM`，Android 16，智能助理 `25.31.31-07151812`。该设备在 EU 源下返回 `1002 missing param`，切至国行后精选和分类首屏均加载成功，出行助手初始化正常，原有小部件绑定保持不变。未验证后续翻页及其他系统版本。若智能助理版本未通过兼容性检查，模块保留原有行为，菜单可能不会显示。
 
 ## 超级岛 v0.18
 
